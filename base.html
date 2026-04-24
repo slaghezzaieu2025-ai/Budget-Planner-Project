@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+   <!-- Page title: each child template overrides this block with its own title.
+       Falls back to "Ledger" if the block is not defined. -->
+  <title>{% block title %}Ledger{% endblock %}</title>
+  
+  <!-- Google Fonts preconnect hints: tell the browser to open the DNS
+       connection early so font files download faster. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body class="{% block bodyclass %}{% endblock %}">
+  <!-- Flash messages: Flask's flash() function queues messages that are
+       displayed here once and then discarded. with_categories=true means
+       each message carries a category (e.g. "error") that maps to a
+       CSS modifier class on the .flash element. -->
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="flash-stack">
+        {% for cat, msg in messages %}
+          <div class="flash flash-{{ cat }}">{{ msg }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+   <!-- Scripts block: placed at the bottom of the body so the DOM is
+       fully parsed before any JavaScript runs. Child templates inject
+       their page-specific scripts here (e.g. Chart.js, dashboard.js). -->
+  {% block scripts %}{% endblock %}
+</body>
+</html>

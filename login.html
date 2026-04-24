@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Sign in · Ledger{% endblock %}
+{% block bodyclass %}auth-body{% endblock %}
+{% block content %}
+<!-- =========================================================================
+     LOGIN PAGE
+     Identical two-column layout to register.html: decorative art panel on
+     the left, sign-in form on the right. Shares all auth styles from
+     style.css via the auth-shell, auth-art, and auth-panel classes.
+     ========================================================================= -->
+<main class="auth-shell">
+  <aside class="auth-art" aria-hidden="true">
+    <div class="auth-art-grain"></div>
+    <div class="auth-art-content">
+      <div class="auth-mark">L<span>·</span></div>
+      <p class="auth-quote">
+        &ldquo;Every coin counted, <em>twice</em>.&rdquo;
+      </p>
+      <p class="auth-sub">A small ledger for a quieter financial life.</p>
+      <div class="auth-meta">
+        <span>Est. {{ '%04d'|format(2026) }}</span>
+        <span>·</span>
+        <span>Vol. I</span>
+      </div>
+    </div>
+  </aside>
+  <!-- -----------------------------------------------------------------------
+       RIGHT PANEL: sign-in form
+       Standard POST form. Flask's login route reads the submitted fields,
+       verifies the password hash, and redirects to the dashboard on success
+       or flashes an error message on failure.
+       ----------------------------------------------------------------------- -->
+  <section class="auth-panel">
+    <header class="auth-head">
+      <p class="eyebrow">Welcome back</p>
+      <h1>Sign in to <em>your ledger</em></h1>
+    </header>
+    <!-- method="post" sends credentials in the request body, not the URL.
+         autocomplete="on" lets the browser offer saved credentials. -->
+    <form method="post" class="auth-form" autocomplete="on">
+            <!-- Username field. autofocus moves the cursor here on page load
+           so the user can start typing immediately without clicking. -->
+      <label class="field">
+        <span>Username</span>
+        <input type="text" name="username" required autofocus autocomplete="username" />
+      </label>
+            <!-- Password field. autocomplete="current-password" tells the browser
+           this is an existing credential, not a new one being set. -->
+      <label class="field">
+        <span>Password</span>
+        <input type="password" name="password" required autocomplete="current-password" />
+      </label>
+      <button class="btn-primary" type="submit">Enter ledger →</button>
+    </form>
+    <!-- Link to the registration page for users without an account yet. -->
+    <p class="auth-foot">
+      New here? <a href="{{ url_for('register') }}">Create an account</a>
+    </p>
+  </section>
+</main>
+{% endblock %}
